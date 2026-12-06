@@ -71,18 +71,21 @@ each one stream responses independently.
 
 ```toml
 # Plaintext (default)
-mikrotik-rs = "0.9"
+mikrotik-rs = "0.10"
 
 # TLS for API-SSL (port 8729) — bring your own crypto provider
-mikrotik-rs = { version = "0.9", features = ["tokio-tls"] }
-rustls = { version = "0.23", features = ["ring"] }  # or "aws-lc-rs"
+mikrotik-rs = { version = "0.10", features = ["tokio-tls"] }
+rustls = "0.23"
 
 # Embassy embedded adapter (no_std)
-mikrotik-rs = { version = "0.9", default-features = false, features = ["embassy"] }
+mikrotik-rs = { version = "0.10", default-features = false, features = ["embassy"] }
 
 # Protocol types only (no runtime)
-mikrotik-rs = { version = "0.9", default-features = false }
+mikrotik-rs = { version = "0.10", default-features = false }
 ```
+
+TLS also needs the crypto provider installed once, early in `main` — see
+[TLS connections](#tls-connections).
 
 ## Usage
 
@@ -153,9 +156,14 @@ while let Some(event) = rx.recv().await {
 
 ### TLS connections
 
-With the `tokio-tls` feature enabled, use the builder for TLS:
+With the `tokio-tls` feature enabled, install a rustls crypto provider once, before the first
+connection, then use the builder for TLS:
 
 ```rust
+rustls::crypto::aws_lc_rs::default_provider()
+    .install_default()
+    .expect("a rustls crypto provider is already installed");
+
 // Accept self-signed certs (typical for MikroTik routers)
 let device = MikrotikDevice::builder("192.168.88.1:8729")
     .credentials("admin", Some("password"))
