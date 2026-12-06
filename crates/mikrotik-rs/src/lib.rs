@@ -19,7 +19,15 @@
 //!
 //! ```toml
 //! mikrotik-rs = { version = "0.10", features = ["tokio-tls"] }
-//! rustls = { version = "0.23", features = ["ring"] }  # or "aws-lc-rs"
+//! rustls = "0.23"
+//! ```
+//!
+//! installed once, early in `main`:
+//!
+//! ```rust,ignore
+//! rustls::crypto::aws_lc_rs::default_provider()
+//!     .install_default()
+//!     .expect("a rustls crypto provider is already installed");
 //! ```
 
 // Gated because `MikrotikDevice` is. `[lib] doctest = false` does not save it:
