@@ -73,10 +73,15 @@ impl<A: ToSocketAddrs> DeviceBuilder<A, Plaintext> {
     /// Enables TLS with **no certificate verification**, for the self-signed
     /// certificates MikroTik ships. Handshake signatures are still verified.
     ///
+    /// Uses the process-default rustls [`CryptoProvider`](rustls::crypto::CryptoProvider).
+    /// Install one early in `main` with
+    /// [`CryptoProvider::install_default()`](rustls::crypto::CryptoProvider::install_default).
+    ///
     /// # Panics
     ///
-    /// Panics if the built-in placeholder server name fails to parse, which
-    /// cannot happen for the fixed `"mikrotik"` literal.
+    /// Panics if no crypto provider is installed and rustls cannot pick one
+    /// from its crate features, which needs exactly one of `ring` and
+    /// `aws-lc-rs` enabled.
     #[cfg(feature = "tokio-tls")]
     pub fn tls_insecure(self) -> DeviceBuilder<A, Tls> {
         let config = crate::tls::insecure_client_config();

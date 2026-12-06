@@ -24,7 +24,7 @@ mikrotik-proto = { workspace = true, features = ["std"] }
 tokio = { workspace = true, features = ["net", "sync", "rt", "macros", "io-util"] }
 thiserror = { workspace = true }
 tokio-rustls = { version = "0.26", default-features = false, features = ["tls12"], optional = true }
-rustls = { version = "0.23", default-features = false, features = ["std"], optional = true }
+rustls = { version = "0.23.16", default-features = false, features = ["std"], optional = true }
 
 [dev-dependencies]
 tokio = { workspace = true, features = [

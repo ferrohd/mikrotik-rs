@@ -64,20 +64,23 @@ impl ServerCertVerifier for NoVerifier {
 
 /// A [`ClientConfig`] accepting any server certificate.
 ///
-/// Uses the default [`CryptoProvider`], which the application installs by
-/// depending on `rustls` with `ring` or `aws-lc-rs`.
+/// Uses the process-default [`CryptoProvider`]: the one the application
+/// installed with [`CryptoProvider::install_default()`], or else the one
+/// rustls picks from its crate features.
 ///
 /// # Panics
 ///
-/// If no crypto provider has been installed.
+/// If no provider is installed and rustls cannot pick one, because neither or
+/// both of its `ring` and `aws-lc-rs` features are enabled.
 pub(crate) fn insecure_client_config() -> Arc<ClientConfig> {
-    let provider = CryptoProvider::get_default().cloned().expect(
-        "no rustls CryptoProvider installed — add `rustls` with `ring` or `aws-lc-rs` feature to your dependencies",
-    );
+    // Not CryptoProvider::get_default(): only builder() falls back to the
+    // crate features, so get_default() alone panicked on the README's setup.
+    let builder = ClientConfig::builder();
+    let verifier = NoVerifier(builder.crypto_provider().clone());
 
-    let config = ClientConfig::builder()
+    let config = builder
         .dangerous()
-        .with_custom_certificate_verifier(Arc::new(NoVerifier(provider)))
+        .with_custom_certificate_verifier(Arc::new(verifier))
         .with_no_client_auth();
 
     Arc::new(config)
