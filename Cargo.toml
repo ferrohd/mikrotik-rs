@@ -4,7 +4,7 @@ members = ["crates/*", "examples/*"]
 
 [workspace.package]
 # One version for all four crates; release-plz bumps this single value.
-version = "0.10.0"
+version = "0.10.1"
 edition = "2024"
 # Declared once: flake.nix reads it to build devShells.msrv, so this *is* the
 # compiler `just msrv` runs. Keep clippy.toml in step. Measured, not chosen —
@@ -25,10 +25,10 @@ thiserror = { version = "2.0", default-features = false }
 hashbrown = "0.17"
 
 # Path *and* version: `cargo publish` keeps only the version.
-mikrotik-proto = { version = "0.10.0", path = "crates/mikrotik-proto" }
-mikrotik-tokio = { version = "0.10.0", path = "crates/mikrotik-tokio" }
-mikrotik-embassy = { version = "0.10.0", path = "crates/mikrotik-embassy" }
-mikrotik-rs = { version = "0.10.0", path = "crates/mikrotik-rs" }
+mikrotik-proto = { version = "0.10.1", path = "crates/mikrotik-proto" }
+mikrotik-tokio = { version = "0.10.1", path = "crates/mikrotik-tokio" }
+mikrotik-embassy = { version = "0.10.1", path = "crates/mikrotik-embassy" }
+mikrotik-rs = { version = "0.10.1", path = "crates/mikrotik-rs" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

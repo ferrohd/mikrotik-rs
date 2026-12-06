@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1](https://github.com/ferrohd/mikrotik-rs/compare/mikrotik-rs-v0.10.0...mikrotik-rs-v0.10.1) - 2026-12-06
+
+### Fixed
+
+- tls crypto provider ([#73](https://github.com/ferrohd/mikrotik-rs/pull/73))
+
 ## [0.10.0](https://github.com/ferrohd/mikrotik-rs/compare/mikrotik-rs-v0.9.0...mikrotik-rs-v0.10.0) - 2026-10-23
 
 ### Changed
